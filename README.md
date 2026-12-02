@@ -33,7 +33,7 @@ A production-ready Flutter chat composer for text, emoji, mentions, media, files
 flutter pub add v_chat_input_ui
 ```
 
-The package currently requires Flutter 3.47 or newer and Dart 3.13 or newer.
+Version 5.0.0 requires Flutter 3.50 or newer and Dart `>=3.14.0 <4.0.0`. Use `material_ui` for Material widgets and themes, and `cupertino_ui` for Cupertino widgets. In particular, attach `VInputTheme` and `VAttachmentThemeData` to `ThemeData` from `material_ui`. See [Flutter's Material and Cupertino migration guide](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui).
 
 ## Quick start
 
@@ -56,9 +56,12 @@ All callbacks are local; this package does not upload files or send network requ
 
 ## Customize the composer
 
-Register `VInputTheme` as a Flutter theme extension:
+Register `VInputTheme` as a Material UI theme extension.
 
 ```dart
+import 'package:material_ui/material_ui.dart';
+import 'package:v_chat_input_ui/v_chat_input_ui.dart';
+
 MaterialApp(
   theme: ThemeData(
     extensions: [
@@ -255,15 +258,34 @@ Enable only the native permissions used by your app:
 
 Text, emoji, and file selection work on Android, iOS, web, macOS, and Windows. The built-in recorder is available on Android, iOS, and web; the camera action is shown on supported mobile platforms.
 
+### Camera and location picker integration
+
+`wechat_camera_picker` 4.6.0 reads legacy Material localizations from its capture and preview routes. The optional location action also opens a legacy Material route using `place_picker_v2`. If your app uses these actions, wrap the root navigator in the temporary compatibility bridge from `material_ui`, as the example does.
+
+```dart
+import 'package:material_ui/material_ui.dart';
+
+MaterialApp(
+  builder: (context, child) {
+    // The camera picker and preview still use legacy Material localizations.
+    // ignore: deprecated_member_use
+    return MaterialUiCompatibilityBridge(child: child!);
+  },
+  home: const ChatScreen(),
+);
+```
+
 ## Run the example
 
 The bundled example is an interactive conversation screen using the real package widget:
 
 ```sh
 cd example
-flutter pub get
-flutter run
+flutter pub get --no-example
+flutter run -d web-server --web-hostname 127.0.0.1 --web-port 8080
 ```
+
+Open the reported URL. Send text and emoji, type `@` to search sample users, and open the attachment panel. Use a supported mobile device for camera capture.
 
 ## Support
 
@@ -277,7 +299,7 @@ This package is available under the [MIT License](LICENSE).
 
 Version 4.1 requires `v_chat_mention_controller: ^2.0.1`, which cancels pending searches and clears its callback on disposal. Applications using version 4 can remove the local override used solely for that mention-controller lifecycle patch.
 
-`file_picker` 13.3.2 still requires `cross_file` 0.3.x, so this package uses `^0.3.5+5`. The Cupertino font constraint accepts 1.x and 2.x so apps can also use Chewie, which still requires 1.x. The Android example uses API 37 with AGP 9.1.1 / Gradle 9.3.1 and retains Flutter's legacy Kotlin compatibility mode for plugins that need it. Apple examples target iOS 15 and macOS 12. Native permissions and platform services still require device validation.
+`file_picker` 13.4.1 requires `cross_file` 0.3.x, so this package uses `^0.3.5+5`. The Cupertino font constraint accepts 1.x and 2.x for use alongside Chewie, which requires 1.x. The Android example uses API 37 with AGP 9.1.1 and Gradle 9.3.1. Apple examples target iOS 15 and macOS 12. Native permissions and platform services require device validation.
 
 ## Application-owned drafts and accepted sends
 

@@ -23,6 +23,12 @@ class _VChatInputExampleAppState extends State<VChatInputExampleApp> {
       themeMode: _themeMode,
       theme: _buildTheme(Brightness.light),
       darkTheme: _buildTheme(Brightness.dark),
+      builder: (context, child) {
+        // WeChat's camera picker and preview need legacy Material
+        // localizations above the root navigator.
+        // ignore: deprecated_member_use
+        return MaterialUiCompatibilityBridge(child: child!);
+      },
       home: ChatComposerDemo(
         isDark: _themeMode == ThemeMode.dark,
         onToggleTheme: () {
@@ -151,6 +157,9 @@ class ChatComposerDemo extends StatefulWidget {
 }
 
 class _ChatComposerDemoState extends State<ChatComposerDemo> {
+  static const _demoAvatarBaseUrl =
+      'https://api.dicebear.com/9.x/shapes/png?size=144&seed=';
+
   final _messages = <_DemoMessage>[
     const _DemoMessage(
       text: 'Welcome! This example uses the real VMessageInputWidget below.',
@@ -362,12 +371,12 @@ class _ChatComposerDemoState extends State<ChatComposerDemo> {
                       MentionModel(
                         peerId: 'alex',
                         name: 'Alex Morgan',
-                        image: 'https://i.pravatar.cc/120?img=12',
+                        image: '${_demoAvatarBaseUrl}alex-morgan',
                       ),
                       MentionModel(
                         peerId: 'sam',
                         name: 'Sam Wilson',
-                        image: 'https://i.pravatar.cc/120?img=5',
+                        image: '${_demoAvatarBaseUrl}sam-wilson',
                       ),
                     ];
                     final normalized = query.toLowerCase();

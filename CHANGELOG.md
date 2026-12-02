@@ -1,9 +1,13 @@
-## Unreleased — Flutter 3.50 migration
+## 5.0.0 - 2026-12-02
 
-- Require Flutter 3.50 and Dart 3.14 or newer compatible versions.
-- Migrate maintained Material/Cupertino imports to `material_ui`/`cupertino_ui` where used and apply the official Dart fixes.
-- UI-facing theme and widget types now belong to the new design packages. Consumers must migrate together; legacy SDK `ThemeData`/`TextTheme` are distinct types. Treat this as a breaking release before publishing; no release is performed by this migration.
-- Development examples may use `pubspec_overrides.yaml` for migrated sibling packages. Release compatible dependency versions and update hosted constraints before independent distribution.
+- Require `v_platform ^4.0.0` from pub.dev.
+- Require `v_chat_mention_controller ^3.0.0` from pub.dev.
+
+- Require Flutter 3.50 and Dart 3.14. Use `material_ui` 1.12 and `cupertino_ui` 1.1.7 for composer widgets and theme types.
+- Upgrade the Maps, voice recording, cached image, dialog, file picker, and cropper packages to their current compatible stable releases.
+- Keep `cross_file` on 0.3.x for File Picker 13.4.1. Retain the 1.x and 2.x Cupertino icon font range for Chewie consumers.
+- Provide legacy Material localizations above the demo navigator for WeChat's camera capture and preview, and document the setup for apps using the built-in camera action.
+- Use browser-compatible avatars for the demo's mention suggestions.
 
 ## 4.1.0 - 2026-11-04
 

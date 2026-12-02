@@ -2,6 +2,7 @@ import 'package:example/main.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 
 void main() {
   testWidgets('shows the package composer and feature overview', (
@@ -66,5 +67,32 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byIcon(Icons.light_mode_outlined), findsOneWidget);
+  });
+
+  testWidgets('provides legacy localizations to camera route controls', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const VChatInputExampleApp());
+    final rootNavigator = Navigator.of(
+      tester.element(find.byType(ChatComposerDemo)),
+      rootNavigator: true,
+    );
+    final route = rootNavigator.push<void>(
+      MaterialPageRoute<void>(
+        builder: (context) {
+          // Use the real controls without opening cameras or starting a
+          // video player. Both look up legacy Material localizations.
+          CameraPickerState().buildBackButton(context);
+          CameraPickerViewerState().buildBackButton(context);
+          return const Text('Camera route');
+        },
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Camera route'), findsOneWidget);
+
+    rootNavigator.pop();
+    await tester.pumpAndSettle();
+    await route;
   });
 }
